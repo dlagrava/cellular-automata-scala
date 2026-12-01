@@ -4,10 +4,7 @@ target/
 !**/src/test/**/target/
 
 ### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
+.idea/
 *.iws
 *.iml
 *.ipr
@@ -37,11 +34,20 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
+### VS Code / Cursor ###
 .vscode/
+.history/
 
-### Mac OS ###
+### OS ###
 .DS_Store
+Thumbs.db
 
-### Scala ###
+### Scala / Metals ###
 .bsp/
+.metals/
+.bloop/
+.scala-build/
+project/metals.sbt
+project/project/
+*.class
+*.log
