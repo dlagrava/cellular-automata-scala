@@ -12,7 +12,7 @@ import scalafx.scene.control.{Button, ComboBox, Label, Spinner}
 import scalafx.scene.image.ImageView
 import scalafx.scene.input.{KeyCode, KeyEvent}
 import scalafx.scene.layout.{BorderPane, HBox, StackPane}
-import view.{BinaryColorMap, CellColorMap, CyclicColorMap, JetColorMap}
+import view.{BinaryColorMap, CellColorMap, JetColorMap, JetColorMapInt}
 
 object AutomataApp extends JFXApp3:
 
@@ -34,7 +34,7 @@ object AutomataApp extends JFXApp3:
 
   private def intSim(rule: Rule[Int], size: Int): LiveSim =
     val colorMap: CellColorMap[Int] = rule.name match
-      case "Cyclic" => new CyclicColorMap(20)
+      case "Cyclic" => new JetColorMapInt(0, 20)
       case _        => new BinaryColorMap
 
     val initializer: BoardInitializer[Int] = rule.name match
