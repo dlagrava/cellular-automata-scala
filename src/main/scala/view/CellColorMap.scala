@@ -8,7 +8,7 @@ class BinaryColorMap extends CellColorMap[Int]:
   def toArgb(value: Int): Int =
     if value != 0 then 0xff111111 else 0xffeeeeee
 
-class CyclicColorMap(states: Int) extends CellColorMap[Int]:
+class GreyScaleColorMap(states: Int) extends CellColorMap[Int]:
   def toArgb(value: Int): Int =
     val color = (value * 255 / states) % 255
     0xff000000 | (color << 16) | (color << 8) | color
@@ -41,3 +41,8 @@ class JetColorMap(min: Double, max: Double) extends CellColorMap[Double]:
         r = 0xff
     }
     0xff000000 | (r << 16) | (g << 8) | b
+
+class JetColorMapInt(min: Int, max: Int) extends CellColorMap[Int]:
+  val internalDoubleColorMap = new JetColorMap(min.toDouble, max.toDouble)
+  def toArgb(value: Int): Int =
+    internalDoubleColorMap.toArgb(value.toDouble).toInt
