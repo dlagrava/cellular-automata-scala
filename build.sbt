@@ -3,8 +3,12 @@ ThisBuild / organization := "com.github.dlagrava"
 ThisBuild / version := "0.1.0-SNAPSHOT"
 ThisBuild / organizationName := "Daniel Lagrava"
 ThisBuild / startYear := Some(2025)
-ThisBuild / licenses := Seq("GPL-3.0-or-later" -> url("https://www.gnu.org/licenses/gpl-3.0.html"))
-ThisBuild / homepage := Some(url("https://github.com/dlagrava/cellular-automata-scala"))
+ThisBuild / licenses := Seq(
+  "GPL-3.0-or-later" -> url("https://www.gnu.org/licenses/gpl-3.0.html")
+)
+ThisBuild / homepage := Some(
+  url("https://github.com/dlagrava/cellular-automata-scala")
+)
 ThisBuild / scmInfo := Some(
   ScmInfo(
     url("https://github.com/dlagrava/cellular-automata-scala"),

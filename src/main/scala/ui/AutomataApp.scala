@@ -12,7 +12,7 @@ import scalafx.scene.control.{Button, ComboBox, Label, Spinner}
 import scalafx.scene.image.ImageView
 import scalafx.scene.input.{KeyCode, KeyEvent}
 import scalafx.scene.layout.{BorderPane, HBox, StackPane}
-import view.{BinaryColorMap, JetColorMap}
+import view.{BinaryColorMap, CellColorMap, CyclicColorMap, JetColorMap}
 
 object AutomataApp extends JFXApp3:
 
@@ -33,17 +33,25 @@ object AutomataApp extends JFXApp3:
     def imageView: ImageView
 
   private def intSim(rule: Rule[Int], size: Int): LiveSim =
+    val colorMap: CellColorMap[Int] = rule.name match
+      case "Cyclic" => new CyclicColorMap(20)
+      case _        => new BinaryColorMap
+
+    val initializer: BoardInitializer[Int] = rule.name match
+      case "Cyclic" => new RandomInitializer(20)
+      case _        => new SquareInitializer(1, (0.1 * size).toInt)
+    val view = new ScalaFxView[Int](colorMap, size, size, CellPx)
+
     val ca = new CellularAutomata[Int](
       size,
       size,
       new MooreNeighborhood(),
       rule,
       new PeriodicBoundaryCondition[Int](),
-      new SquareInitializer(1, (0.1 * size).toInt),
+      initializer,
       initial = 0
     )
     ca.init()
-    val view = new ScalaFxView[Int](new BinaryColorMap, size, size, CellPx)
     new LiveSim:
       def generation = ca.generation
       def ruleName = ca.ruleName
@@ -77,6 +85,7 @@ object AutomataApp extends JFXApp3:
     ruleName match
       case "Conway"    => intSim(new ConwayRule(), size)
       case "Diffusion" => diffusionSim(size)
+      case "Cyclic"    => intSim(new CyclicRule(1, 20), size)
       case _           => intSim(new ParityRule(), size)
 
   override def start(): Unit =
@@ -104,7 +113,9 @@ object AutomataApp extends JFXApp3:
       updateTitle()
 
     val ruleCombo =
-      new ComboBox[String](ObservableBuffer("Parity", "Conway", "Diffusion")):
+      new ComboBox[String](
+        ObservableBuffer("Parity", "Conway", "Diffusion", "Cyclic")
+      ):
         value = "Parity"
         prefWidth = 120
 
@@ -152,7 +163,10 @@ object AutomataApp extends JFXApp3:
 
     stage = new JFXApp3.PrimaryStage:
       title = s"${sim.ruleName}: gen 0 (paused)"
-      scene = new Scene(DefaultSize * CellPx, DefaultSize * CellPx + ControlBarHeight):
+      scene = new Scene(
+        DefaultSize * CellPx,
+        DefaultSize * CellPx + ControlBarHeight
+      ):
         root = rootPane
         onKeyPressed = (e: KeyEvent) =>
           e.code match
