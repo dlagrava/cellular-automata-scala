@@ -18,3 +18,13 @@ class ParityRule extends Rule[Int]("Parity") {
     if (sumNeighbors % 2 == 0) 0 else 1
   }
 }
+
+class CyclicRule(threshold: Int, states: Int = 20) extends Rule[Int]("Cyclic") {
+  override def apply(neighbors: List[Node[Int]]): Int = {
+    val currentCell = neighbors.head
+    val successor = (currentCell.value + 1) % states
+    val cellsWithSuccessor =
+      neighbors.tail.map(cell => if (cell.value == successor) 1 else 0).sum
+    if (cellsWithSuccessor >= threshold) successor else currentCell.value
+  }
+}
